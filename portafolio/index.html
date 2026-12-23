@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://fergfr1.github.io/portafolio/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fuentes/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <a class="saltar" href="#trabajos" data-en="Skip to the work">Ir a los trabajos</a>
@@ -40,7 +40,7 @@
       </div>
     </header>
     <div class="pie">
-      <p data-en="Reels, Excel reports and small tools. From Lima, in Spanish and English.">Reels, reportes de Excel y pequeñas herramientas. Desde Lima, en español e inglés.</p>
+      <p data-en="You send the raw clips or the messy files. I send back a Reel ready to post, or a report that builds itself. From US$10.">Tú me mandas los clips sueltos o los archivos hechos un lío. Yo te devuelvo un Reel listo para subir o un reporte que se arma solo. Desde US$10.</p>
       <a class="boton" href="https://www.fiverr.com/fernando_caicho" data-en="Message me on Fiverr">Escríbeme por Fiverr</a>
       <button class="pausa" type="button" id="pausa"></button>
     </div>
@@ -49,85 +49,185 @@
 
 <section class="pelicula" id="trabajos">
   <div class="texto">
-    <h2 data-en="That city is mine. It comes from this film.">Esa ciudad es mía. Sale de esta película.</h2>
-    <p data-en="A day in the Inca Empire, if it had never fallen. A fictional short documentary for my channel, El Mapa No Basta, from the morning alarm to the night train.">Un día en el Imperio inca, si nunca hubiera caído. Un documental corto de ficción para mi canal, El Mapa No Basta, desde la alarma de la mañana hasta el tren de la noche.</p>
-    <dl>
-      <div><dt data-en="My part">Mi parte</dt><dd data-en="Idea, direction and final review">Idea, dirección y revisión final</dd></div>
-      <div><dt data-en="Made with">Hecho con</dt><dd data-en="3D scenes and edit written in code with AI, and a generated voice">Escenas 3D y montaje programados con IA, y voz generada</dd></div>
-    </dl>
+    <h2 data-en="I built a whole city. Picture your product in it.">Levanté una ciudad entera. Imagina tu producto ahí dentro.</h2>
+    <p data-en="“A Day in the Inca Empire” runs 1:56 without a single stock clip. The idea, direction and final review are mine; the 3D scenes and edit are written in code with AI, and the voice is generated.">«Un día en el Imperio inca» dura 1:56 y no tiene ni un clip de banco. La idea, la dirección y la revisión final son mías; las escenas 3D y el montaje están programados con IA, y la voz es generada.</p>
+    <ul class="gana">
+      <li><b data-en="A scene that is only yours">Una escena que es solo tuya</b> <span data-en="Your product, colors and story, not a template half the internet has used.">Tu producto, tus colores y tu historia, no la plantilla que ya usó medio internet.</span></li>
+      <li><b data-en="It works without sound">Se entiende sin sonido</b> <span data-en="Every word appears on screen right when it is said.">Cada palabra aparece en pantalla justo cuando se dice.</span></li>
+      <li><b data-en="It arrives ready to post">Llega listo para subir</b> <span data-en="Vertical for Reels, TikTok and Shorts, in Spanish or English.">Vertical para Reels, TikTok y Shorts, en español o inglés.</span></li>
+    </ul>
+    <p class="pedir"><a class="linea" href="https://www.fiverr.com/fernando_caicho" data-en="Quote my 3D scene">Cotizar mi escena 3D</a> <span data-en="3D scenes are quoted separately.">Las escenas 3D se cotizan aparte.</span></p>
   </div>
-  <video controls preload="none" playsinline poster="img/f43.webp" src="media/inca.mp4" aria-label="Un día de tu vida en el Imperio inca, 1 minuto 56 segundos"></video>
-  <div class="cuadros" aria-hidden="true"><img src="img/f31.webp" alt="" loading="lazy"><img src="img/f55.webp" alt="" loading="lazy"><img src="img/f67.webp" alt="" loading="lazy"></div>
+  <video id="pelicula" controls preload="none" playsinline poster="img/f43.webp" src="media/inca.mp4" aria-label="Un día de tu vida en el Imperio inca, 1 minuto 56 segundos"></video>
+  <div class="cuadros">
+    <button type="button" data-seg="31"><img src="img/f31.webp" alt="" loading="lazy"><span data-en="Watch the market">Ver el mercado</span></button>
+    <button type="button" data-seg="55"><img src="img/f55.webp" alt="" loading="lazy"><span data-en="Watch the gift">Ver el regalo</span></button>
+    <button type="button" data-seg="67"><img src="img/f67.webp" alt="" loading="lazy"><span data-en="Watch the voice note">Ver el audio de papá</span></button>
+  </div>
 </section>
 
 <section class="gol" id="gol">
   <div class="gol-cabeza">
-    <h2 data-en="Captions land with the voice">Subtítulos que caen con la voz</h2>
-    <p data-en="Many people watch without sound. Here the page follows the film, word by word.">Mucha gente mira sin sonido. Aquí la página sigue al video, palabra por palabra.</p>
+    <h2 data-en="Your best moment has to land">Tu mejor momento tiene que notarse</h2>
+    <p data-en="Every word comes in with the voice, and the big moment takes the whole screen. Your offer, your price or your punchline gets the same treatment.">Cada palabra entra con la voz, y el momento fuerte se lleva toda la pantalla. Así trato también tu oferta, tu precio o tu remate.</p>
     <div class="mandos"><button type="button" class="boton" id="sonido"></button><button type="button" class="linea" id="parar"></button></div>
   </div>
   <video id="clip" muted loop playsinline preload="metadata" poster="img/gol.webp" src="media/gol.mp4" aria-label="Un hombre limpia un canal de riego de noche, escucha un audio de su papá y la ciudad celebra un gol"></video>
   <div class="voz" aria-hidden="true"><p class="frase" id="frase" lang="es"></p><p class="traduccion" id="traduccion" lang="en"></p></div>
+  <div class="pista" id="pista">
+    <span data-en="Video">Video</span><i class="tira"></i>
+    <span data-en="Voice">Voz</span><i id="onda"></i>
+    <span data-en="Captions">Subtítulos</span><i id="bloques"></i>
+    <div class="regla"><b></b><input id="tiempo" type="range" min="0" max="11.8" step="0.05" value="0" aria-label="Momento del video"></div>
+  </div>
 </section>
 
 <section class="excel" id="excel">
   <h2 data-en="Three messy files. One button.">Tres archivos hechos un lío. Un botón.</h2>
-  <p class="bajada" data-en="Dates in three formats, prices with commas, repeated orders. Press it and watch what my script does with eight real rows of the sample.">Fechas en tres formatos, precios con coma, pedidos repetidos. Apriétalo y mira qué hace mi programa con ocho filas de la muestra.</p>
+  <div class="caso">
+    <img src="img/vitrina.webp" alt="Vitrina de una cafetería con sándwiches, pasteles y ensaladas" data-alt-en="Café display case with sandwiches, cakes and salads" loading="lazy" width="1400" height="694">
+    <div>
+      <h3 data-en="The case: a café with three branches wants to know what sells best">El caso: una cafetería con tres locales quiere saber qué vende más</h3>
+      <p data-en="Each branch sends its sales its own way: dates in three formats, prices with commas, repeated orders and “Coffee” spelled three ways. Added up like that, the report is wrong.">Cada local manda sus ventas a su manera: fechas en tres formatos, precios con coma, pedidos repetidos y «Coffee» escrito de tres formas. Si se suma así, el reporte sale mal.</p>
+      <p class="aviso" data-en="The café and its sales are invented for practice. The program that cleans them is real.">La cafetería y sus ventas son inventadas para practicar. El programa que las ordena es real.</p>
+    </div>
+  </div>
   <div class="mesa">
     <button type="button" class="boton" id="ordenar"></button>
     <p id="nota" role="status"></p>
-    <table>
+    <div class="tabla"><table>
       <thead><tr><th class="arch" data-en="File">Archivo</th><th data-en="Order">Pedido</th><th data-en="Date">Fecha</th><th data-en="Product">Producto</th><th class="n" data-en="Qty">Cant.</th><th class="n" data-en="Price">Precio</th><th class="n" data-en="Total">Total</th></tr></thead>
       <tbody id="filas"></tbody>
-    </table>
+    </table></div>
   </div>
-  <figure>
-    <img src="img/reporte.png" alt="Reporte de ventas en Excel con totales por mes y tienda y un gráfico de barras" loading="lazy">
-    <figcaption data-en="And this is the finished report. 447 rows read, 27 duplicates removed and 12 doubtful rows set aside for a person to check. The sales are invented for this sample.">Y este es el reporte terminado. 447 filas leídas, 27 duplicados quitados y 12 filas dudosas apartadas para que las revise una persona. Las ventas son inventadas para esta muestra.</figcaption>
-  </figure>
+  <div class="reporte" id="reporte">
+    <h3 data-en="Sales by product, all 447 rows">Ventas por producto, con las 447 filas</h3>
+    <dl>
+      <div><dt data-en="Total sold">Total vendido</dt><dd id="k-total"></dd></div>
+      <div><dt data-en="Products">Productos</dt><dd id="k-prod"></dd></div>
+      <div><dt data-en="Left out">Sin sumar</dt><dd id="k-fuera"></dd></div>
+    </dl>
+    <div class="barras" id="barras"></div>
+    <p id="lectura"></p>
+  </div>
+  <div class="bajar">
+    <h3 data-en="Is yours worse? Even better.">¿El tuyo está peor? Mejor todavía.</h3>
+    <p data-en="Send a sample with no private data and I will tell you what can be fixed, the price and the date. Doubtful rows are never deleted in silence: they go on a list for you to decide.">Mándame una muestra sin datos privados y te digo qué se arregla, cuánto cuesta y para cuándo. Las filas dudosas nunca se borran en silencio: van a una lista para que tú decidas.</p>
+    <p class="pedir"><a class="linea" href="https://www.fiverr.com/fernando_caicho" data-en="Send my spreadsheet">Enviar mi Excel</a></p>
+    <p class="prueba"><span data-en="Check this sample:">Comprueba esta muestra:</span> <a href="muestra/archivos-desordenados.zip" download data-en="messy files">archivos desordenados</a> <a href="muestra/reporte-ordenado.xlsx" download data-en="finished report">reporte terminado</a></p>
+  </div>
 </section>
 
-<section class="bot">
-  <h2 data-en="At 9:30 every night, with my computer off, a bot writes down how my videos did.">A las 9:30 de la noche, con mi computadora apagada, un bot anota cómo les fue a mis videos.</h2>
-  <p data-en="It reads the official data from YouTube, Instagram and TikTok and saves it in one Notion table. On Sundays it adds audience retention and the most relevant comments. It only reads. It never posts or replies.">Lee los datos oficiales de YouTube, Instagram y TikTok, y los guarda en una tabla de Notion. Los domingos suma la retención del público y los comentarios más relevantes. Solo lee: nunca publica ni responde.</p>
+<section class="bot" id="bot">
+  <video id="cuarto" src="media/cuarto.mp4" poster="img/cuarto.webp" muted playsinline preload="none" width="1080" height="1350" aria-label="Dibujo animado: una persona en su cama, de noche, pone la alarma en el celular"></video>
+  <div class="bot-texto">
+    <h2 data-en="At 9:30 every night, the numbers write themselves down">A las 9:30 de la noche, los números se anotan solos</h2>
+    <p data-en="Instead of opening three apps and copying the views by hand, a bot reads YouTube, Instagram and TikTok and leaves it all in one table, with my computer off.">En vez de abrir tres aplicaciones y copiar las vistas a mano, un bot lee YouTube, Instagram y TikTok, y lo deja todo en una tabla, con mi computadora apagada.</p>
+    <div class="libreta">
+      <div class="noches" role="group" aria-label="Noche"><button type="button" data-noche="0" data-en="Monday">Lunes</button><button type="button" data-noche="1" data-en="Tuesday">Martes</button><button type="button" data-noche="2" data-en="Wednesday">Miércoles</button></div>
+      <table>
+        <caption data-en="Views per video*">Vistas por video*</caption>
+        <thead><tr><th>Video</th><th class="n">TikTok</th><th class="n">Instagram</th><th class="n">YouTube</th></tr></thead>
+        <tbody id="vistas"></tbody>
+      </table>
+      <p class="nota-ejemplo" data-en="* Sample figures, for reference only.">* Cifras de ejemplo, solo de referencia.</p>
+    </div>
+    <p class="hallazgo" data-en="Open the table and you know where to post tomorrow: in this example, the same video gets 48,200 views on TikTok and 1,930 on YouTube. I can build one like it for your sales, bookings or orders.">Abres la tabla y ya sabes dónde publicar mañana: en este ejemplo, el mismo video hace 48&nbsp;200 vistas en TikTok y 1930 en YouTube. Te puedo armar uno igual para tus ventas, tus citas o tus pedidos.</p>
+  </div>
 </section>
 
 <section class="app">
   <img src="img/ivrit.webp" alt="Pantalla de inicio de Ivrit Lab con Nuri, un candelabro naranja sonriente, frente a una calle ilustrada" loading="lazy" width="1264" height="860">
+  <img class="movil" src="img/ivrit-movil.webp" alt="La misma app en un celular, con el camino de lecciones" loading="lazy" width="584" height="1000">
   <div>
-    <h2 data-en="I also build whole apps">También hago apps enteras</h2>
-    <p data-en="Ivrit Lab teaches Hebrew from Spanish with letters, short stories, spaced review and a guide called Nuri. My own project, still in development and not yet on sale.">Ivrit Lab enseña hebreo desde el español con letras, historias cortas, repasos y un guía llamado Nuri. Es un proyecto propio, todavía en desarrollo y sin salir a la venta.</p>
+    <h2 data-en="From a loose idea to an app that works">De una idea suelta a una app que funciona</h2>
+    <p data-en="Ivrit Lab teaches Hebrew from Spanish. It started as an idea and now has its own character, lessons, stories, audio and reviews.">Ivrit Lab enseña hebreo desde el español. Nació como una idea y hoy tiene su propio personaje, lecciones, historias, audio y repasos.</p>
+    <ul class="gana">
+      <li><b data-en="With its own face">Con cara propia</b> <span data-en="Drawings, colors and a character made for it.">Dibujos, colores y personaje hechos para ella.</span></li>
+      <li><b data-en="On phone and computer">En celular y computadora</b> <span data-en="The same app adapts to each screen.">La misma app se acomoda a cada pantalla.</span></li>
+    </ul>
+    <p class="pedir"><a class="linea" href="https://www.fiverr.com/fernando_caicho" data-en="Tell me your idea">Contarme tu idea</a></p>
+    <p class="aviso" data-en="My own project, still in development and not yet on sale. Apps are quoted per project.">Proyecto propio en desarrollo, todavía sin salir a la venta. Las apps se cotizan según el proyecto.</p>
   </div>
 </section>
 
 <section class="precios" id="precios">
-  <h2 data-en="What you can order today">Lo que puedes pedir hoy</h2>
+  <h2 data-en="Pick one, send it over, forget about it">Elige, mándamelo y olvídate</h2>
   <div class="servicio">
-    <h3 data-en="Reels, TikToks and Shorts">Reels, TikToks y Shorts</h3>
-    <p data-en="Cut, animated captions, sound and motion graphics. Delivery in 3 to 7 days.">Corte, subtítulos animados, sonido y gráficos en movimiento. Entrega en 3 a 7 días.</p>
-    <p class="precio"><span data-en="From">Desde</span> US$15</p>
+    <div class="que">
+      <img src="img/f73.webp" alt="" loading="lazy">
+      <div>
+        <h3 data-en="Reels, TikToks and Shorts">Reels, TikToks y Shorts</h3>
+        <p data-en="You have the clips and no wish to edit them. I remove mistakes, silences and repeated takes, and deliver it vertical and ready to post.">Tienes los clips grabados y cero ganas de editarlos. Quito errores, silencios y tomas repetidas, y te lo entrego en vertical, listo para subir.</p>
+        <p class="pedir"><a class="linea" href="https://www.fiverr.com/fernando_caicho/edit-reels-and-shorts-with-animated-captions-in-spanish-or-english" data-en="Order my Reel">Pedir mi Reel</a></p>
+      </div>
+    </div>
+      <div class="plan">
+        <h4 data-en="One short Reel">Un Reel corto</h4>
+        <p class="precio">US$15</p>
+        <p data-en="1 video up to 30 seconds with clean cuts and word-by-word captions.">1 video de hasta 30 segundos con cortes limpios y subtítulos palabra por palabra.</p>
+        <p class="plazo" data-en="3 days, 1 revision">3 días, 1 revisión</p>
+      </div>
+      <div class="plan elegido">
+        <h4 data-en="One full Reel">Un Reel completo</h4>
+        <p class="precio">US$25</p>
+        <p data-en="1 video up to 60 seconds. Adds music, sound effects and motion graphics.">1 video de hasta 60 segundos. Suma música, efectos de sonido y gráficos en movimiento.</p>
+        <p class="plazo" data-en="4 days, 2 revisions">4 días, 2 revisiones</p>
+      </div>
+      <div class="plan">
+        <h4 data-en="Three Reels">Tres Reels</h4>
+        <p class="precio">US$65</p>
+        <p data-en="3 videos up to 60 seconds in one matching style, so your profile looks like a brand.">3 videos de hasta 60 segundos con un mismo estilo, para que tu perfil se vea como una marca.</p>
+        <p class="plazo" data-en="7 days, 2 revisions">7 días, 2 revisiones</p>
+      </div>
   </div>
   <div class="servicio">
-    <h3 data-en="Excel and Python">Excel y Python</h3>
-    <p data-en="Clean files, automatic reports, macros and scripts. Delivery in 2 to 7 days.">Archivos limpios, reportes automáticos, macros y programas. Entrega en 2 a 7 días.</p>
-    <p class="precio"><span data-en="From">Desde</span> US$10</p>
+    <div class="que">
+      <img src="img/reporte.png" alt="" loading="lazy">
+      <div>
+        <h3 data-en="Excel and Python">Excel y Python</h3>
+        <p data-en="If you copy, paste and fix the same sheet every week, a button can do that work.">Si cada semana copias, pegas y arreglas la misma hoja, ese trabajo lo puede hacer un botón.</p>
+        <p class="pedir"><a class="linea" href="https://www.fiverr.com/fernando_caicho" data-en="Ask about my file">Consultar por mi archivo</a></p>
+      </div>
+    </div>
+      <div class="plan">
+        <h4 data-en="Clean file">Archivo limpio</h4>
+        <p class="precio">US$10</p>
+        <p data-en="1 file up to 5,000 rows: duplicates, dates, text and formats fixed.">1 archivo de hasta 5000 filas: repetidos, fechas, textos y formatos corregidos.</p>
+        <p class="plazo" data-en="2 days">2 días</p>
+      </div>
+      <div class="plan elegido">
+        <h4 data-en="Automatic report">Reporte automático</h4>
+        <p class="precio">US$25</p>
+        <p data-en="One macro or Python script that joins up to 5 files and builds your report.">Una macro o un programa en Python que junta hasta 5 archivos y arma tu reporte.</p>
+        <p class="plazo" data-en="4 days">4 días</p>
+      </div>
+      <div class="plan">
+        <h4 data-en="Linked automations">Trabajo en cadena</h4>
+        <p class="precio">US$60</p>
+        <p data-en="Up to 3 linked automations, a report with charts and a short guide.">Hasta 3 automatizaciones conectadas, reporte con gráficos y una guía corta para usarlo.</p>
+        <p class="plazo" data-en="7 days">7 días</p>
+      </div>
   </div>
   <div class="metodo">
-    <h3 data-en="Yes, I use AI. I also check everything.">Sí, uso IA. También lo reviso todo.</h3>
-    <p data-en="AI helps me work faster, and I say so from the start. Deciding what is good, finding the mistakes and answering for the result is my job.">La IA me ayuda a ir más rápido, y lo digo desde el principio. Decidir qué está bien, encontrar los errores y responder por el resultado me toca a mí.</p>
-    <p data-en="Before this I worked in bilingual customer support, with 95% customer satisfaction. You will get clear answers and know how your order is going.">Antes trabajé en atención al cliente bilingüe, con 95 % de satisfacción. Tendrás respuestas claras y sabrás cómo va tu pedido.</p>
+    <div><h3 data-en="Why so cheap?">¿Por qué tan barato?</h3><p data-en="I am new on Fiverr and want to earn my first reviews. Take advantage of the opening price.">Estoy empezando en Fiverr y quiero ganarme mis primeras reseñas. Aprovecha el precio de estreno.</p></div>
+    <div><h3 data-en="Who does the work?">¿Quién lo hace?</h3><p data-en="Me, Fernando, from Lima. I used to keep the records, invoicing and reports for about 70 business clients, so I know what one wrong cell can cost. I also supported customers in English and Spanish with 95% satisfaction, so you will always know where your order stands.">Yo, Fernando, desde Lima. Antes llevé los registros, la facturación y los informes de unos 70 clientes de empresa, así que sé lo que cuesta un error en una hoja. También atendí clientes en inglés y español, con 95 % de satisfacción: me vas a entender a la primera.</p></div>
+    <div><h3 data-en="Do you use AI?">¿Usas IA?</h3><p data-en="Yes, and that is why I deliver fast. Deciding what is good, finding the mistakes and answering for the result is my job.">Sí, y por eso entrego rápido. Decidir qué está bien, encontrar los errores y responder por el resultado me toca a mí.</p></div>
+    <div><h3 data-en="How do we start?">¿Cómo empezamos?</h3><p data-en="Tell me what you have and when you need it. I give you the price and date before you order.">Me escribes qué tienes y para cuándo. Te digo el precio y la fecha antes de que hagas el pedido.</p></div>
   </div>
 </section>
 
 <section class="contacto" id="contacto">
-  <img src="img/calle.webp" alt="" loading="lazy">
+  <video id="calle" muted loop playsinline preload="none" poster="img/calle.webp" src="media/calle.mp4" aria-hidden="true" tabindex="-1"></video>
   <div>
     <h2 data-en="What do you need to finish?">¿Qué necesitas terminar?</h2>
+    <p data-en="That video you shot a month ago. That spreadsheet that eats your Mondays. Tell me in two lines and I will take it from there.">Ese video que grabaste hace un mes. Ese Excel que te roba los lunes. Cuéntamelo en dos líneas y me encargo.</p>
     <a class="boton" href="https://www.fiverr.com/fernando_caicho" data-en="Message me on Fiverr">Escríbeme por Fiverr</a>
   </div>
+  <button class="pausa" type="button" id="pausa-calle"></button>
 </section>
 </main>
 <footer><p data-en="Fernando C. Lima, Peru. All the work shown here is my own, not commissioned by clients.">Fernando C. Lima, Perú. Todos los trabajos de esta página son proyectos propios, no encargos de clientes.</p></footer>
-<script src="pagina.js"></script>
+<script src="pagina.js?v=4"></script>
 </body>
 </html>
