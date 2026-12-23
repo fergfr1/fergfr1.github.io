@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fernando C. · Video y automatización</title>
+<meta name="description" content="Edición de video vertical, reportes de Excel y pequeñas herramientas. Lima, Perú. Español e inglés.">
+<meta name="theme-color" content="#15173a">
+<link rel="canonical" href="https://fergfr1.github.io/portafolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fergfr1.github.io/portafolio/">
+<meta property="og:title" content="Fernando C. · Video y automatización">
+<meta property="og:description" content="Edición de video vertical, reportes de Excel y pequeñas herramientas. Lima, Perú.">
+<meta property="og:image" content="https://fergfr1.github.io/portafolio/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fuentes/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#trabajos" data-en="Skip to the work">Ir a los trabajos</a>
+<main>
+<section class="dia" id="inicio">
+  <div class="escena">
+    <div class="ciudad" aria-hidden="true">
+      <video class="fondo" id="dia" muted loop playsinline preload="auto" poster="img/dia.webp"><source src="media/dia.mp4"></video>
+      <video class="fondo noche" id="noche" muted loop playsinline preload="metadata" poster="img/noche.webp"><source src="media/noche.mp4"></video>
+    </div>
+    <h1><span data-en="I edit video">Edito video</span> <span data-en="and automate">y automatizo</span> <span data-en="the boring part.">lo aburrido.</span></h1>
+    <div class="ciudad frente" aria-hidden="true"><img src="img/frente-dia.webp" alt=""><img class="noche" src="img/frente-noche.webp" alt=""></div>
+    <header class="barra">
+      <a class="nombre" href="#inicio">Fernando C.</a>
+      <nav aria-label="Principal">
+        <a href="#trabajos" data-en="Work">Trabajos</a>
+        <a href="#precios" data-en="Prices">Precios</a>
+        <a href="#contacto" data-en="Contact">Contacto</a>
+      </nav>
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-idioma="es" aria-pressed="true" lang="es">Español</button>
+        <button type="button" data-idioma="en" aria-pressed="false" lang="en">English</button>
+      </div>
+    </header>
+    <div class="pie">
+      <p data-en="Reels, Excel reports and small tools. From Lima, in Spanish and English.">Reels, reportes de Excel y pequeñas herramientas. Desde Lima, en español e inglés.</p>
+      <a class="boton" href="https://www.fiverr.com/fernando_caicho" data-en="Message me on Fiverr">Escríbeme por Fiverr</a>
+      <button class="pausa" type="button" id="pausa"></button>
+    </div>
+  </div>
+</section>
+
+<section class="pelicula" id="trabajos">
+  <div class="texto">
+    <h2 data-en="That city is mine. It comes from this film.">Esa ciudad es mía. Sale de esta película.</h2>
+    <p data-en="A day in the Inca Empire, if it had never fallen. A fictional short documentary for my channel, El Mapa No Basta, from the morning alarm to the night train.">Un día en el Imperio inca, si nunca hubiera caído. Un documental corto de ficción para mi canal, El Mapa No Basta, desde la alarma de la mañana hasta el tren de la noche.</p>
+    <dl>
+      <div><dt data-en="My part">Mi parte</dt><dd data-en="Idea, direction and final review">Idea, dirección y revisión final</dd></div>
+      <div><dt data-en="Made with">Hecho con</dt><dd data-en="3D scenes and edit written in code with AI, and a generated voice">Escenas 3D y montaje programados con IA, y voz generada</dd></div>
+    </dl>
+  </div>
+  <video controls preload="none" playsinline poster="img/f43.webp" src="media/inca.mp4" aria-label="Un día de tu vida en el Imperio inca, 1 minuto 56 segundos"></video>
+  <div class="cuadros" aria-hidden="true"><img src="img/f31.webp" alt="" loading="lazy"><img src="img/f55.webp" alt="" loading="lazy"><img src="img/f67.webp" alt="" loading="lazy"></div>
+</section>
+
+<section class="gol" id="gol">
+  <div class="gol-cabeza">
+    <h2 data-en="Captions land with the voice">Subtítulos que caen con la voz</h2>
+    <p data-en="Many people watch without sound. Here the page follows the film, word by word.">Mucha gente mira sin sonido. Aquí la página sigue al video, palabra por palabra.</p>
+    <div class="mandos"><button type="button" class="boton" id="sonido"></button><button type="button" class="linea" id="parar"></button></div>
+  </div>
+  <video id="clip" muted loop playsinline preload="metadata" poster="img/gol.webp" src="media/gol.mp4" aria-label="Un hombre limpia un canal de riego de noche, escucha un audio de su papá y la ciudad celebra un gol"></video>
+  <div class="voz" aria-hidden="true"><p class="frase" id="frase" lang="es"></p><p class="traduccion" id="traduccion" lang="en"></p></div>
+</section>
+
+<section class="excel" id="excel">
+  <h2 data-en="Three messy files. One button.">Tres archivos hechos un lío. Un botón.</h2>
+  <p class="bajada" data-en="Dates in three formats, prices with commas, repeated orders. Press it and watch what my script does with eight real rows of the sample.">Fechas en tres formatos, precios con coma, pedidos repetidos. Apriétalo y mira qué hace mi programa con ocho filas de la muestra.</p>
+  <div class="mesa">
+    <button type="button" class="boton" id="ordenar"></button>
+    <p id="nota" role="status"></p>
+    <table>
+      <thead><tr><th class="arch" data-en="File">Archivo</th><th data-en="Order">Pedido</th><th data-en="Date">Fecha</th><th data-en="Product">Producto</th><th class="n" data-en="Qty">Cant.</th><th class="n" data-en="Price">Precio</th><th class="n" data-en="Total">Total</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </div>
+  <figure>
+    <img src="img/reporte.png" alt="Reporte de ventas en Excel con totales por mes y tienda y un gráfico de barras" loading="lazy">
+    <figcaption data-en="And this is the finished report. 447 rows read, 27 duplicates removed and 12 doubtful rows set aside for a person to check. The sales are invented for this sample.">Y este es el reporte terminado. 447 filas leídas, 27 duplicados quitados y 12 filas dudosas apartadas para que las revise una persona. Las ventas son inventadas para esta muestra.</figcaption>
+  </figure>
+</section>
+
+<section class="bot">
+  <h2 data-en="At 9:30 every night, with my computer off, a bot writes down how my videos did.">A las 9:30 de la noche, con mi computadora apagada, un bot anota cómo les fue a mis videos.</h2>
+  <p data-en="It reads the official data from YouTube, Instagram and TikTok and saves it in one Notion table. On Sundays it adds audience retention and the most relevant comments. It only reads. It never posts or replies.">Lee los datos oficiales de YouTube, Instagram y TikTok, y los guarda en una tabla de Notion. Los domingos suma la retención del público y los comentarios más relevantes. Solo lee: nunca publica ni responde.</p>
+</section>
+
+<section class="app">
+  <img src="img/ivrit.webp" alt="Pantalla de inicio de Ivrit Lab con Nuri, un candelabro naranja sonriente, frente a una calle ilustrada" loading="lazy" width="1264" height="860">
+  <div>
+    <h2 data-en="I also build whole apps">También hago apps enteras</h2>
+    <p data-en="Ivrit Lab teaches Hebrew from Spanish with letters, short stories, spaced review and a guide called Nuri. My own project, still in development and not yet on sale.">Ivrit Lab enseña hebreo desde el español con letras, historias cortas, repasos y un guía llamado Nuri. Es un proyecto propio, todavía en desarrollo y sin salir a la venta.</p>
+  </div>
+</section>
+
+<section class="precios" id="precios">
+  <h2 data-en="What you can order today">Lo que puedes pedir hoy</h2>
+  <div class="servicio">
+    <h3 data-en="Reels, TikToks and Shorts">Reels, TikToks y Shorts</h3>
+    <p data-en="Cut, animated captions, sound and motion graphics. Delivery in 3 to 7 days.">Corte, subtítulos animados, sonido y gráficos en movimiento. Entrega en 3 a 7 días.</p>
+    <p class="precio"><span data-en="From">Desde</span> US$15</p>
+  </div>
+  <div class="servicio">
+    <h3 data-en="Excel and Python">Excel y Python</h3>
+    <p data-en="Clean files, automatic reports, macros and scripts. Delivery in 2 to 7 days.">Archivos limpios, reportes automáticos, macros y programas. Entrega en 2 a 7 días.</p>
+    <p class="precio"><span data-en="From">Desde</span> US$10</p>
+  </div>
+  <div class="metodo">
+    <h3 data-en="Yes, I use AI. I also check everything.">Sí, uso IA. También lo reviso todo.</h3>
+    <p data-en="AI helps me work faster, and I say so from the start. Deciding what is good, finding the mistakes and answering for the result is my job.">La IA me ayuda a ir más rápido, y lo digo desde el principio. Decidir qué está bien, encontrar los errores y responder por el resultado me toca a mí.</p>
+    <p data-en="Before this I worked in bilingual customer support, with 95% customer satisfaction. You will get clear answers and know how your order is going.">Antes trabajé en atención al cliente bilingüe, con 95 % de satisfacción. Tendrás respuestas claras y sabrás cómo va tu pedido.</p>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <img src="img/calle.webp" alt="" loading="lazy">
+  <div>
+    <h2 data-en="What do you need to finish?">¿Qué necesitas terminar?</h2>
+    <a class="boton" href="https://www.fiverr.com/fernando_caicho" data-en="Message me on Fiverr">Escríbeme por Fiverr</a>
+  </div>
+</section>
+</main>
+<footer><p data-en="Fernando C. Lima, Peru. All the work shown here is my own, not commissioned by clients.">Fernando C. Lima, Perú. Todos los trabajos de esta página son proyectos propios, no encargos de clientes.</p></footer>
+<script src="pagina.js"></script>
+</body>
+</html>
