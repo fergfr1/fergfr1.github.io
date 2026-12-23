@@ -257,3 +257,9 @@ a.linea{display:inline-block;text-decoration:none;transition:background .15s}a.l
 @media(max-width:760px){.app>div{padding-inline:var(--lado)}}
 @media(max-width:380px){.noches{gap:4px}.noches button{padding:8px;font-size:.92rem}}
 .barras .sucio{height:calc(28px*var(--k,1))}.barras .limpio{height:calc(48px*var(--k,1))}
+
+/* cuatro planes de Reels: el anuncio ocupa su propia franja */
+.anuncio{grid-column:1/-1;background:var(--tinta);color:#fff}
+@media(min-width:761px){.anuncio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:32px;align-items:center}.anuncio .precio{grid-row:2;margin:8px 0 0}.anuncio p:not(.precio){grid-column:2}.anuncio h4+.precio+p{grid-row:1}.anuncio .plazo{margin:0;padding:0;grid-row:2}}
+@media(min-width:1241px){.anuncio{grid-column:2/-1}.servicio:has(.anuncio) .que{grid-row:1/3}}
+.anuncio .precio{font-size:clamp(1.6rem,2.3vw,2.7rem);white-space:nowrap}
