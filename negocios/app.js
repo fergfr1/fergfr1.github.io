@@ -49,7 +49,7 @@ $('#pantalla').onclick = ev => {
 $('#elige').innerHTML = K.map(q => `<button type="button" data-k="${q}">${W[q].tipo}</button>`).join('')
 function pon(q, suyo) {
   k = q; e = nuevo(); const x = W[k], s = $('#ejemplos').style
-  if (suyo) { elegido = true; $('#cual').textContent = x.de; $('#tipo').value = x.tipo; history.replaceState(null, '', '?rubro=' + k + location.hash); escribir() }
+  if (suyo) { elegido = true; $('#cual').textContent = x.de; $('#tipo').value = x.tipo; history.replaceState(null, '', '?rubro=' + k + location.hash); escribir(); sumar() }
   s.setProperty('--sala', x.sala); s.setProperty('--fp', x.c[0]); s.setProperty('--ti', x.c[1]); s.setProperty('--bt', x.c[2]); s.setProperty('--bs', x.c[3]); s.setProperty('--fm', x.f)
   const g = $('#grande'), n = document.createElement('div'); n.className = 'capa'; n.innerHTML = web(k, 1)
   ;[...g.children].slice(0, -1).forEach(c => c.remove()); const antes = g.lastElementChild; g.append(n)
@@ -62,7 +62,7 @@ $('#muro').onclick = ev => { const b = ev.target.closest('[data-ir]'); if (b) { 
 $('#grande').onclick = () => { if (innerWidth <= 1000) $('.celular').scrollIntoView({ block: 'center' }); if (!quieto) $('.celular').animate([{ transform: 'none' }, { transform: 'scale(1.035)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }) }
 // Botón fijo del celular: se esconde donde ya hay otro o donde taparía algo
 const tapa = new Set(), ojo = new IntersectionObserver(l => { l.forEach(x => tapa[x.isIntersecting ? 'add' : 'delete'](x.target)); $('#fijo').classList.toggle('ve', !tapa.size) })
-;['.acciones', '.celular', '.chat', '.taller', '#contacto'].forEach(q => ojo.observe($(q)))
+;['.acciones', '.celular', '.chat', '.taller', '#precios', '#contacto'].forEach(q => ojo.observe($(q)))
 
 // Contacto
 const QUIERO = ['Página web', 'Logo y colores', 'Carta y tarjetas', 'Asistente de WhatsApp']
@@ -72,9 +72,28 @@ function escribir() { $('#mensaje').textContent = mensaje() }
 const marcaQ = l => l.forEach(q => { $(`#quiero [value="${q}"]`).checked = true })
 $('#form').addEventListener('input', escribir)
 $('#form').addEventListener('submit', ev => { ev.preventDefault(); window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje())}`, '_blank', 'noopener'); $('#estado').textContent = 'Se abrió WhatsApp con tu mensaje. Revísalo y envíalo desde ahí.' })
+
+// Precios: se elige una página, una marca y el asistente. Cambiar aquí y en index.html
+const PRECIOS = { sencilla: ['Página sencilla', 450, 'web'], pedidos: ['Página con pedidos o citas', 790, 'web'], logo: ['Logo y colores', 200, 'marca'], completa: ['Logo, carta y tarjetas', 380, 'marca'], asistente: ['Asistente de WhatsApp', 0, 'bot'] }
+const lleva = new Set(['sencilla'])
+function sumar() {
+  const l = Object.keys(PRECIOS).filter(o => lleva.has(o)), t = l.reduce((s, o) => s + PRECIOS[o][1], 0), bot = lleva.has('asistente')
+  document.querySelectorAll('[data-op]').forEach(b => b.setAttribute('aria-pressed', lleva.has(b.dataset.op)))
+  $('#lleva').textContent = l.length ? l.map(o => PRECIOS[o][0] + (PRECIOS[o][1] || !t ? '' : ' (a cotizar)')).join(' + ') : 'Todavía no eliges nada'
+  $('#cuantos').textContent = l.length === 1 ? '1 servicio' : `${l.length} servicios`
+  $('#desde').textContent = t ? `Desde S/\u00a0${t}` : bot ? 'A cotizar' : 'Toca una opción'
+  const giro = elegido ? ` para mi negocio (${W[k].de})` : ''
+  $('#cotiza').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola, Fernando. Quiero una cotización${giro}${l.length ? ':\n' + l.map(o => `- ${PRECIOS[o][0]} (${PRECIOS[o][1] ? 'desde ' + S(PRECIOS[o][1]) : 'a cotizar'})`).join('\n') : '.'}`)}`
+}
+$('#opciones').onclick = ev => {
+  const b = ev.target.closest('[data-op]'); if (!b) return; const o = b.dataset.op, estaba = lleva.has(o)
+  Object.keys(PRECIOS).forEach(x => PRECIOS[x][2] === PRECIOS[o][2] && lleva.delete(x)); if (!estaba) lleva.add(o)
+  const q = { 'Página web': lleva.has('sencilla') || lleva.has('pedidos'), 'Logo y colores': lleva.has('logo') || lleva.has('completa'), 'Carta y tarjetas': lleva.has('completa'), 'Asistente de WhatsApp': lleva.has('asistente') }
+  Object.keys(q).forEach(x => { $(`#quiero [value="${x}"]`).checked = q[x] }); escribir(); sumar()
+}
 const pide = new URLSearchParams(location.search).get('rubro'), OTROS = { resto: 'punta', cafe: 'molienda', gym: 'norte', barber: 'filo' }
 const inicial = K.includes(pide) ? pide : Object.hasOwn(OTROS, pide) ? OTROS[pide] : ''
-pon(inicial || 'punta', !!inicial); escribir()
+pon(inicial || 'punta', !!inicial); escribir(); sumar()
 
 // Asistente de prueba: respuestas escritas a mano, todo ocurre en esta página
 const FR = ['¿Qué tienen hoy?', '¿Hasta qué hora atienden?', 'Quiero una mesa para 4', '¿Dónde quedan?', 'Prefiero hablar con alguien']
