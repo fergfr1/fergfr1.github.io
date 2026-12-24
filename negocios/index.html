@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Páginas web para negocios · Fernando Córdova</title>
+<meta name="description" content="Páginas web, logos y asistentes de WhatsApp para restaurantes, cafés, gimnasios, bares y tiendas de Lima.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://fergfr1.github.io/negocios/">
+<link rel="icon" href="icono.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Páginas web con el carácter de tu negocio">
+<meta property="og:description" content="Páginas web, logos y asistentes de WhatsApp para negocios de Lima.">
+<meta property="og:url" content="https://fergfr1.github.io/negocios/">
+<meta property="og:image" content="https://fergfr1.github.io/negocios/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="estilo.css?7">
+</head>
+<body>
+<a class="saltar" href="#contacto">Ir al contacto</a>
+<noscript><p class="sinjs">Tu navegador no cargó los ejemplos. Igual puedes escribirme por <a href="https://wa.me/51986211208">WhatsApp al +51 986 211 208</a>.</p></noscript>
+<header class="portada" id="inicio">
+  <nav aria-label="Secciones"><b>Fernando Córdova</b><a href="#ejemplos">Ejemplos</a><a href="#asistente">Asistente</a><a href="#nada">Logo y marca</a><a href="#dudas">Preguntas</a></nav>
+  <div class="oferta">
+    <h1>Páginas web con el carácter de tu <em id="cual">negocio</em></h1>
+    <p>Las diseño desde cero para restaurantes, cafés, gimnasios, bares y tiendas de Lima. Si todavía no tienes logo, también lo hago.</p>
+    <div class="acciones"><a class="boton" href="https://wa.me/51986211208?text=Hola%2C%20Fernando.%20Vi%20tu%20p%C3%A1gina%20y%20quiero%20una%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Escríbeme por WhatsApp</a><a class="enlace" href="#ejemplos">Ver los ejemplos</a></div>
+  </div>
+  <div class="muro" id="muro"></div>
+  <button type="button" class="pausa" id="pausa">Pausar movimiento</button>
+</header>
+<main>
+  <section class="ejemplos" id="ejemplos">
+    <div class="tit"><h2>Mira cómo quedaría la tuya</h2><p>Toca el tipo de negocio que más se parece al tuyo. Después usa el celular como si fueras su cliente. Son negocios inventados.</p></div>
+    <div class="elige" id="elige" role="group" aria-label="Tipo de negocio"></div>
+    <div class="vitrina"><div id="grande"></div><div class="celular"><div class="pantalla" id="pantalla" role="region" tabindex="0" aria-label="Página de ejemplo en el celular"></div></div></div>
+    <div class="pide"><p id="cuenta"></p><a class="boton" href="#contacto">Quiero una así</a></div>
+  </section>
+
+  <section class="asistente" id="asistente">
+    <img src="img2/o8.webp" alt="Una clienta sonríe mientras escribe en su celular" loading="lazy">
+    <div class="habla">
+      <h2>Tu WhatsApp contesta aunque estés ocupado</h2>
+      <p>Un asistente que se sabe tu carta, tu horario y tu dirección. Si no conoce la respuesta o el cliente pide hablar contigo, te pasa la conversación.</p>
+      <p class="sub"><b>Pruébalo.</b> Toca una pregunta o escribe la tuya.</p>
+      <div class="frases" id="frases"></div>
+    </div>
+    <div class="chat">
+      <header><b>Punta Sal</b><small>Asistente automático, ejemplo</small></header>
+      <div class="hilo" id="hilo" role="log" aria-label="Conversación de prueba" tabindex="0"></div>
+      <form id="escribe"><input id="dice" aria-label="Escribe un mensaje" placeholder="Escribe un mensaje" maxlength="120" autocomplete="off"><button type="submit">Enviar</button></form>
+    </div>
+  </section>
+
+  <section class="nada" id="nada" data-estilo="casero">
+    <div class="tit"><h2>¿No tienes nada? Te diseño todo</h2><p>Escribe el nombre de tu negocio y míralo en tu letrero, tu carta, tus vasos y tus tarjetas.</p></div>
+    <div class="taller">
+      <div class="escenario">
+        <canvas id="mesa" role="img" aria-label="Mesa con letrero, vaso, bolsa, carta y tarjetas que muestran el nombre que escribes"></canvas>
+        <button type="button" class="alterna" id="alterna" aria-pressed="false">Ver sin diseño</button>
+        <div class="giros"><button type="button" data-gira="-.3">Girar a la izquierda</button><button type="button" data-gira=".3">Girar a la derecha</button></div>
+      </div>
+      <form class="mando" id="mando">
+        <label>Nombre de tu negocio<input id="marca" maxlength="26" autocomplete="off" value="Doña Carmen"></label>
+        <div role="group" aria-labelledby="t1"><b id="t1">Carácter</b><div class="estilos" id="estilos"></div></div>
+        <div role="group" aria-labelledby="t2"><b id="t2">Símbolo</b><div class="simbolos" id="simbolos"></div></div>
+        <button class="boton" type="submit">Quiero uno así</button>
+        <small>Esta muestra se arma sola. Tu logo lo diseño desde cero, contigo.</small>
+      </form>
+    </div>
+  </section>
+
+  <section class="servicios">
+    <h2>Pide solo lo que necesitas</h2>
+    <div class="tres">
+      <article><img src="img2/o7.webp" alt="Un cocinero arma hamburguesas en la barra" loading="lazy"><h3>Tu página web</h3><ul><li>Carta o servicios con fotos y precios</li><li>Mapa, horario y redes</li><li>Pedidos y reservas que te llegan escritos a WhatsApp</li></ul></article>
+      <article><img src="img2/f6.webp" alt="Fachada de una florería llena de plantas" loading="lazy"><h3>Tu marca</h3><ul><li>Logo, colores y letras</li><li>Carta y tarjetas listas para imprenta</li><li>Foto de perfil y plantillas para redes</li></ul></article>
+      <article><img src="img2/o12.webp" alt="Manos escribiendo en un celular" loading="lazy"><h3>Tu asistente</h3><ul><li>Contesta lo que siempre te preguntan</li><li>Anota pedidos y reservas</li><li>Te avisa cuando hace falta una persona</li></ul></article>
+    </div>
+  </section>
+
+  <section class="pasos">
+    <h2>Del primer mensaje a tu página en internet</h2>
+    <div><img src="img2/o6.webp" alt="Dos personas conversan frente a una tableta en un local" loading="lazy">
+    <ol><li><h3>Me cuentas</h3><p>Qué vendes, a quién y qué te preguntan siempre. Me mandas fotos, aunque sean del celular.</p></li><li><h3>Te doy el precio</h3><p>Uno solo y por escrito, antes de empezar. Si no te conviene, no pasa nada.</p></li><li><h3>Ves el diseño</h3><p>Lo abres en tu celular, me dices qué cambiar y lo ajusto.</p></li><li><h3>La publico</h3><p>Te doy el enlace para tus redes, tu carta y tu puerta.</p></li></ol></div>
+  </section>
+
+  <section class="dudas" id="dudas">
+    <h2>Lo que suelen preguntar</h2>
+    <div>
+      <details open><summary>¿Cuánto cuesta?</summary><p>Depende de lo que pidas. Una página con tu carta y tu mapa cuesta menos que una página con marca y asistente. Te doy un precio cerrado antes de empezar.</p></details>
+      <details><summary>¿Hay que pagar algo cada mes o cada año?</summary><p>Una dirección propia, como tunegocio.com, se renueva cada año y se paga a la empresa que la registra. También se puede empezar con una dirección gratuita.</p></details>
+      <details><summary>¿Y el asistente de WhatsApp tiene costo mensual?</summary><p>En la versión conectada, WhatsApp da 1000 respuestas gratis al mes por número y después cobra por mensaje. Según tu caso puede necesitar también un servidor. Vemos cuántos mensajes recibes y te digo el costo antes de decidir.</p></details>
+      <details><summary>¿El asistente confirma reservas solo?</summary><p>No. Pregunta el día, la hora y cuántos son, y te avisa. Tú confirmas si hay espacio.</p></details>
+      <details><summary>¿Y si cambian mis precios?</summary><p>Me avisas y los cambio. Antes de empezar acordamos cómo se harán los cambios.</p></details>
+      <details><summary>Ya tengo Instagram, ¿para qué una página?</summary><p>En Instagram la carta, el horario y el mapa se pierden entre publicaciones. En tu página están siempre en el mismo lugar, y pones el enlace en tu perfil.</p></details>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="datos">
+      <h2>Cuéntame qué tienes</h2>
+      <p class="quien">Soy Fernando Córdova, de Lima. Hago páginas web, aplicaciones y videos. <a href="https://fergfr1.github.io/portafolio/">Mira mis otros trabajos</a></p>
+      <form id="form">
+        <label>¿Cómo se llama tu negocio?<input id="nombre" autocomplete="organization" maxlength="60" placeholder="Ej.: Bodega Santa Rosa"></label>
+        <label>¿Qué tipo de negocio es?<input id="tipo" maxlength="40" placeholder="Ej.: bodega"></label>
+        <fieldset><legend>¿Qué necesitas?</legend><div id="quiero"></div></fieldset>
+        <div class="mensaje"><b>Tu mensaje</b><p id="mensaje"></p></div>
+        <button class="boton" type="submit">Abrir WhatsApp con este mensaje</button>
+        <p id="estado" role="status"></p>
+        <p class="aviso">Esta página no guarda lo que escribes. El mensaje se envía solo si tú lo mandas desde WhatsApp. <a href="privacidad.html">Privacidad</a></p>
+      </form>
+    </div>
+    <div class="foto"><img src="img2/o1.webp" alt="Un cocinero mira desde la cocina de su local" loading="lazy"></div>
+  </section>
+</main>
+<a class="fijo" id="fijo" href="https://wa.me/51986211208?text=Hola%2C%20Fernando.%20Vi%20tu%20p%C3%A1gina%20y%20quiero%20una%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+<footer><p>Fernando Córdova, Lima, Perú. WhatsApp <a href="https://wa.me/51986211208">+51 986 211 208</a></p><p>Los negocios, precios y conversaciones de los ejemplos son inventados. Fotos de Unsplash; las personas que aparecen no son clientes ni recomiendan este servicio. WhatsApp es una marca de Meta, sin relación con esta página. <a href="privacidad.html">Privacidad</a></p></footer>
+<script src="app.js?7"></script>
+</body>
+</html>
